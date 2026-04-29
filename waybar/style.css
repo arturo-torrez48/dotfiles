@@ -1,0 +1,283 @@
+/* ╔══════════════════════════════════════════════════════════╗ */
+/* ║  KASANE TETO — Waybar stylesheet                         ║ */
+/* ║  Paleta embebida — no requiere @import externo           ║ */
+/* ╚══════════════════════════════════════════════════════════╝ */
+
+/* ── Paleta estilo Miku ─────────────────────────────────────── */
+@define-color background               #0f1416;
+@define-color surface                  #0f1416;
+@define-color surface_container        #162024;
+@define-color surface_container_high   #1c2b30;
+@define-color surface_container_highest #24373d;
+@define-color surface_container_low    #0c1012;
+@define-color surface_bright           #2e4a52;
+
+@define-color on_surface               #d9f7f5;
+@define-color on_surface_variant       #9fd6d2;
+@define-color inverse_surface          #d9f7f5;
+
+@define-color primary                  #39c5bb;
+@define-color primary_fixed            #2aa89f;
+@define-color primary_fixed_dim        #1f8f87;
+@define-color on_primary               #0f1416;
+
+@define-color secondary                #6edbd3;
+@define-color on_secondary             #0f1416;
+@define-color secondary_container      #1c2b30;
+@define-color on_secondary_container   #d9f7f5;
+@define-color on_secondary_fixed_variant #7fcfc9;
+
+@define-color tertiary                 #4fd1c5;
+@define-color on_tertiary              #0f1416;
+
+@define-color error                    #ff6b81;
+@define-color on_error                 #ffffff;
+
+@define-color outline                  #3a6b6a;
+@define-color outline_variant          #1c2b30;
+
+/* ── Reset ─────────────────────────────────────────────────── */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font Propo", "Adwaita Sans", sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background: rgba(15, 20, 22, 0.6);
+    color: @on_surface;
+}
+
+/* ── Tooltip ────────────────────────────────────────────────── */
+tooltip {
+    background: @background;
+    border: 1px solid @primary_fixed;
+    border-radius: 12px;
+    color: @on_surface;
+}
+tooltip label {
+    padding: 5px;
+    color: @on_surface;
+}
+
+/* ── Píldora base — todos los módulos ───────────────────────── */
+#clock,
+#tray,
+#workspaces,
+#custom-swaync,
+#network,
+#pulseaudio,
+#battery,
+#power-profiles-daemon,
+#custom-power,
+#custom-media {
+    background-color: alpha(@surface_container, 0.82);
+    border-radius: 50px;
+    padding: 3px 12px;
+    margin: 4px 0;
+}
+
+/* ── Clock ──────────────────────────────────────────────────── */
+#clock {
+    color: @on_surface;
+    margin-left: 0;
+}
+
+/* ── Tray ───────────────────────────────────────────────────── */
+#tray {
+    padding: 3px 8px;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: alpha(@primary_fixed, 0.40);
+    border-radius: 50px;
+}
+
+/* ── Workspaces ─────────────────────────────────────────────── */
+#workspaces {
+    padding: 3px 4px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 0 1px;
+    border-radius: 50px;
+    color: @outline;
+    background: transparent;
+    min-width: 20px;
+    font-size: 11px;
+    transition: all 0.25s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#workspaces button.active {
+    background: @primary_fixed;
+    color: @background;
+    min-width: 30px;
+    padding: 0 10px;
+    transition: all 0.25s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#workspaces button:hover {
+    background: alpha(@primary, 0.20);
+    color: @primary;
+    min-width: 28px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.urgent {
+    background: @error;
+    color: @background;
+    min-width: 28px;
+    animation: blink 0.6s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { background: @primary_fixed; }
+}
+
+/* ── Notificaciones ─────────────────────────────────────────── */
+#custom-swaync {
+    color: #39c5bb;
+    background: rgba(15, 20, 22, 0.6);
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin: 0 5px;
+    transition: all 0.2s ease;
+}
+
+/* cuando hay notificaciones */
+#custom-swaync.notification {
+    color: #39c5bb;
+    background: rgba(57, 197, 187, 0.15);
+}
+
+/* modo no molestar */
+#custom-swaync.dnd-none,
+#custom-swaync.dnd-notification {
+    color: #7a5a6a;
+    background: rgba(122, 90, 106, 0.15);
+}
+
+/* hover */
+#custom-swaync:hover {
+    background: rgba(57, 197, 187, 0.25);
+}
+
+/* ── Red ────────────────────────────────────────────────────── */
+#network {
+    color: @on_surface_variant;
+}
+
+#network.ethernet,
+#network.wifi {
+    color: @primary;
+}
+
+#network.disconnected {
+    color: @outline;
+}
+
+#network:hover {
+    color: @primary_fixed;
+}
+
+/* ── PulseAudio ─────────────────────────────────────────────── */
+#pulseaudio {
+    color: @on_surface_variant;
+}
+
+#pulseaudio.muted {
+    color: @outline;
+}
+
+#pulseaudio.bluetooth {
+    color: @primary;
+}
+
+#pulseaudio:hover {
+    color: @primary_fixed;
+}
+
+/* ── Batería ────────────────────────────────────────────────── */
+#battery {
+    color: @on_surface_variant;
+}
+
+#battery.good {
+    color: @on_surface_variant;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @primary;
+}
+
+#battery.warning:not(.charging) {
+    color: #e8a87c;
+}
+
+#battery.critical:not(.charging) {
+    color: @error;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+/* ── Power profile ──────────────────────────────────────────── */
+#power-profiles-daemon {
+    color: @on_surface_variant;
+}
+
+#power-profiles-daemon.performance {
+    color: @error;
+}
+
+#power-profiles-daemon.balanced {
+    color: @on_surface_variant;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #9bbf8a;
+}
+
+/* ── Power button ───────────────────────────────────────────── */
+#custom-power {
+    color: @on_surface_variant;
+    padding: 3px 10px;
+}
+
+#custom-power:hover {
+    color: @error;
+}
+
+/* ── MPRIS (media) ──────────────────────────────────────────── */
+#custom-media {
+    padding: 3px 16px;
+    color: @on_surface_variant;
+    background-color: alpha(@surface_container, 0.82);
+    transition: all 0.25s ease;
+}
+
+#custom-media.playing {
+    color: @primary;
+    background-color: alpha(@surface_container_high, 0.90);
+}
+
+#custom-media.paused {
+    color: @on_secondary_fixed_variant;
+    background-color: alpha(@surface_container, 0.70);
+}
+
+#custom-media.stopped {
+    color: @outline;
+    background-color: alpha(@surface_container, 0.40);
+}
+
+#custom-media:hover {
+    color: @primary_fixed;
+    background-color: alpha(@surface_container_highest, 0.95);
+}
